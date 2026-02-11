@@ -1,0 +1,10 @@
+<div id="pledge-stats" class="flex flex-wrap gap-4" {% if oob %}hx-swap-oob="true"{% endif %}>
+  <div class="stat-card">
+    <p class="text-sm text-slate-400">Locked pledges</p>
+    <p class="text-3xl font-display">{{ locked_count }}</p>
+  </div>
+  <div class="stat-card">
+    <p class="text-sm text-slate-400">Unlocked</p>
+    <p class="text-3xl font-display text-dawn-400">{{ unlocked_count }}</p>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}PledgePath | Sign In{% endblock %}
+
+{% block content %}
+  <div class="mx-auto max-w-5xl grid lg:grid-cols-2 gap-10 items-center">
+    <div class="space-y-6 fade-up">
+      <span class="eyebrow">Welcome back</span>
+      <h1 class="font-display text-4xl md:text-5xl leading-tight">
+        Return to your
+        <span class="text-sea-400">future promises</span>.
+      </h1>
+      <p class="text-slate-300 text-lg">
+        Each pledge is sealed for a reason. Log in to check the path you're
+        carving for your future self.
+      </p>
+    </div>
+    <div class="panel fade-up fade-delay-2">
+      <h2 class="text-2xl font-display mb-4">Sign in</h2>
+      <form method="post" class="space-y-4">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div>
+          <label class="form-label">Username</label>
+          {{ form.username }}
+        </div>
+        <div>
+          <label class="form-label">Password</label>
+          {{ form.password }}
+        </div>
+        <button type="submit" class="primary-button">Enter PledgePath</button>
+      </form>
+      <p class="text-sm text-slate-400 mt-4">
+        New here? <a class="primary-link" href="{% url 'signup' %}">Create an account</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}

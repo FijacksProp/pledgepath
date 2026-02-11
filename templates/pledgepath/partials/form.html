@@ -1,0 +1,55 @@
+<div id="form-wrapper" class="space-y-5">
+  <div class="flex items-center justify-between">
+    <div>
+      <h2 class="text-2xl font-display">Create your pledge</h2>
+      <p class="text-sm text-slate-400">No edits later. Make it count.</p>
+    </div>
+    <div class="badge">Sealed</div>
+  </div>
+
+  <form
+    method="post"
+    action="{% url 'create_pledge' %}"
+    class="space-y-4"
+    hx-post="{% url 'create_pledge' %}"
+    hx-target="#form-wrapper"
+    hx-swap="outerHTML"
+    hx-indicator="#form-spinner"
+  >
+    {% csrf_token %}
+
+    {% if form.non_field_errors %}
+      <div class="alert">{{ form.non_field_errors }}</div>
+    {% endif %}
+
+    <div>
+      <label class="form-label">Pledge title</label>
+      {{ form.title }}
+      {% if form.title.errors %}
+        <p class="form-error">{{ form.title.errors|striptags }}</p>
+      {% endif %}
+    </div>
+    <div>
+      <label class="form-label">Your promise</label>
+      {{ form.promise }}
+      {% if form.promise.errors %}
+        <p class="form-error">{{ form.promise.errors|striptags }}</p>
+      {% endif %}
+    </div>
+    <div>
+      <label class="form-label">Reveal date</label>
+      {{ form.target_date }}
+      {% if form.target_date.errors %}
+        <p class="form-error">{{ form.target_date.errors|striptags }}</p>
+      {% endif %}
+    </div>
+
+    <button type="submit" class="primary-button">
+      <span>Seal pledge</span>
+      <span class="button-shine"></span>
+    </button>
+    <div id="form-spinner" class="htmx-indicator text-sm text-sea-400">
+      Sealing your pledge...
+    </div>
+  </form>
+</div>

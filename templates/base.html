@@ -1,0 +1,87 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% block title %}PledgePath{% endblock %}</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            ink: {
+              950: "#0A0F1E",
+              900: "#10172A",
+              800: "#16213A",
+              700: "#1D2B4A",
+            },
+            sea: {
+              500: "#35C2B2",
+              400: "#55D3C4",
+            },
+            dawn: {
+              500: "#F6C177",
+              400: "#FFD59B",
+            },
+            ember: {
+              500: "#FF7A7A",
+              400: "#FF9A9A",
+            },
+          },
+          fontFamily: {
+            display: ["Space Grotesk", "ui-sans-serif", "system-ui"],
+            body: ["Work Sans", "ui-sans-serif", "system-ui"],
+          },
+          boxShadow: {
+            glow: "0 0 30px rgba(53, 194, 178, 0.25)",
+          },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="{% static 'pledgepath/css/style.css' %}" />
+  <script src="https://unpkg.com/htmx.org@1.9.12"></script>
+</head>
+<body class="min-h-screen bg-ink-950 text-slate-100 font-body">
+  <div class="ambient-grid"></div>
+  <div class="orb orb-a"></div>
+  <div class="orb orb-b"></div>
+  <div class="orb orb-c"></div>
+
+  <nav class="relative z-10 px-6 py-6">
+    <div class="mx-auto max-w-6xl flex items-center justify-between">
+      <a href="{% url 'home' %}" class="flex items-center gap-3 font-display text-xl tracking-wide">
+        <span class="brand-badge">PP</span>
+        <span>PledgePath</span>
+      </a>
+      <div class="flex items-center gap-4">
+        {% if user.is_authenticated %}
+          <span class="text-sm text-slate-300">Hi, {{ user.username }}</span>
+          <a class="ghost-link" href="{% url 'logout' %}">Logout</a>
+        {% else %}
+          <a class="ghost-link" href="{% url 'login' %}">Login</a>
+          <a class="primary-link" href="{% url 'signup' %}">Create account</a>
+        {% endif %}
+      </div>
+    </div>
+  </nav>
+
+  <main class="relative z-10 px-6 pb-20">
+    {% block content %}{% endblock %}
+  </main>
+
+  <script>
+    const getCookie = (name) => {
+      const value = `; ${document.cookie}`;
+      const parts = value.split(`; ${name}=`);
+      if (parts.length === 2) return parts.pop().split(";").shift();
+      return "";
+    };
+    document.body.addEventListener("htmx:configRequest", (event) => {
+      event.detail.headers["X-CSRFToken"] = getCookie("csrftoken");
+    });
+  </script>
+</body>
+</html>

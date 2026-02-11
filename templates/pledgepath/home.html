@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}PledgePath | Your Future Promise{% endblock %}
+
+{% block content %}
+  <div class="mx-auto max-w-6xl">
+    <section class="grid lg:grid-cols-2 gap-10 items-center">
+      <div class="space-y-6 fade-up">
+        <span class="eyebrow">Future-bound vows</span>
+        <h1 class="font-display text-4xl md:text-5xl leading-tight">
+          Seal a promise today.
+          <span class="text-sea-400">Unlock it later.</span>
+        </h1>
+        <p class="text-slate-300 text-lg">
+          PledgePath turns your goals into sealed commitments. Write a promise,
+          set the reveal date, and let your future self earn the message.
+        </p>
+        {% include "pledgepath/partials/stats.html" %}
+      </div>
+      <div class="panel fade-up fade-delay-2">
+        {% include "pledgepath/partials/form.html" %}
+      </div>
+    </section>
+
+    <section class="mt-12 fade-up fade-delay-3">
+      {% include "pledgepath/partials/pledge_list.html" %}
+    </section>
+  </div>
+{% endblock %}

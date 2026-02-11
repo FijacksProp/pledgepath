@@ -1,0 +1,26 @@
+<div id="pledge-list" class="space-y-6" {% if oob %}hx-swap-oob="true"{% endif %}>
+  <div class="flex items-center justify-between">
+    <h2 class="text-2xl font-display">Your time capsules</h2>
+    <div class="text-sm text-slate-400">
+      {{ pledges.count }} total
+    </div>
+  </div>
+
+  {% if pledges %}
+    <div class="grid md:grid-cols-2 gap-6">
+      {% for pledge in pledges %}
+        {% include "pledgepath/partials/pledge_card.html" %}
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <div class="empty-icon">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M6 2h12v4l-3 3v6l3 3v4H6v-4l3-3V9L6 6V2z" fill="currentColor"/>
+        </svg>
+      </div>
+      <p class="text-lg font-display">No pledges yet.</p>
+      <p class="text-slate-400">Write a promise and set it free.</p>
+    </div>
+  {% endif %}
+</div>

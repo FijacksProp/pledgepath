@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block title %}PledgePath | Create Account{% endblock %}
+
+{% block content %}
+  <div class="mx-auto max-w-5xl grid lg:grid-cols-2 gap-10 items-center">
+    <div class="space-y-6 fade-up">
+      <span class="eyebrow">Begin the journey</span>
+      <h1 class="font-display text-4xl md:text-5xl leading-tight">
+        Build a path your
+        <span class="text-dawn-400">future self</span> will thank you for.
+      </h1>
+      <p class="text-slate-300 text-lg">
+        Create your account to seal promises and unlock them exactly when
+        you need the reminder.
+      </p>
+    </div>
+    <div class="panel fade-up fade-delay-2">
+      <h2 class="text-2xl font-display mb-4">Create account</h2>
+      <form method="post" class="space-y-4">
+        {% csrf_token %}
+        {% if form.non_field_errors %}
+          <div class="alert">{{ form.non_field_errors }}</div>
+        {% endif %}
+        <div>
+          <label class="form-label">Username</label>
+          {{ form.username }}
+          {% if form.username.errors %}
+            <p class="form-error">{{ form.username.errors|striptags }}</p>
+          {% endif %}
+        </div>
+        <div>
+          <label class="form-label">Password</label>
+          {{ form.password1 }}
+          {% if form.password1.errors %}
+            <p class="form-error">{{ form.password1.errors|striptags }}</p>
+          {% endif %}
+        </div>
+        <div>
+          <label class="form-label">Confirm password</label>
+          {{ form.password2 }}
+          {% if form.password2.errors %}
+            <p class="form-error">{{ form.password2.errors|striptags }}</p>
+          {% endif %}
+        </div>
+        <button type="submit" class="primary-button">Create my path</button>
+      </form>
+      <p class="text-sm text-slate-400 mt-4">
+        Already have an account? <a class="primary-link" href="{% url 'login' %}">Sign in</a>
+      </p>
+    </div>
+  </div>
+{% endblock %}

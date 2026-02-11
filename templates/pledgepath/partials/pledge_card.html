@@ -1,0 +1,40 @@
+<article class="pledge-card {% if pledge.is_unlocked %}unlocked{% else %}locked{% endif %}">
+  <div class="flex items-start justify-between">
+    <div>
+      <p class="text-xs uppercase tracking-widest text-slate-400">Pledge</p>
+      <h3 class="text-xl font-display">{{ pledge.title }}</h3>
+    </div>
+    <span class="status-pill {% if pledge.is_unlocked %}status-open{% else %}status-locked{% endif %}">
+      {% if pledge.is_unlocked %}
+        Unlocked
+      {% else %}
+        Locked
+      {% endif %}
+    </span>
+  </div>
+
+  <div class="mt-4 text-sm text-slate-300">
+    {% if pledge.is_unlocked %}
+      <p class="leading-relaxed">{{ pledge.promise }}</p>
+    {% else %}
+      <p class="italic text-slate-400">Your promise is sealed until {{ pledge.target_date|date:"F j, Y" }}.</p>
+      <div class="sealed-lines">
+        <span></span><span></span><span></span>
+      </div>
+    {% endif %}
+  </div>
+
+  <div class="mt-6 flex items-center justify-between text-xs text-slate-400">
+    <span>Reveal date: {{ pledge.target_date|date:"M j, Y" }}</span>
+    <button
+      class="ghost-button"
+      hx-post="{% url 'delete_pledge' pledge.id %}"
+      hx-target="#pledge-list"
+      hx-swap="outerHTML"
+      hx-confirm="Delete this pledge?"
+      type="button"
+    >
+      Delete
+    </button>
+  </div>
+</article>
